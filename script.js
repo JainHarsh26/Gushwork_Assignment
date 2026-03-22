@@ -4,6 +4,7 @@
  * Section 5 applications carousel (scroll + prev/next),
  * Section 6 manufacturing process tabs (image arrows step through same steps),
  * Section 7 testimonials carousel (scroll + prev/next). Sections 8–9 are markup/CSS only.
+ * Section 10 contact form (client-side validation / placeholder submit).
  */
 (function () {
     "use strict";
@@ -296,6 +297,19 @@
                 e.preventDefault();
                 tVp.scrollBy({ left: tScrollStep(), behavior: "smooth" });
             }
+        });
+    }
+
+    var contactQuoteForm = document.getElementById("contact-quote-form");
+    if (contactQuoteForm) {
+        contactQuoteForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!contactQuoteForm.checkValidity()) {
+                contactQuoteForm.reportValidity();
+                return;
+            }
+            /* Replace with fetch() to your CRM or email API */
+            contactQuoteForm.reset();
         });
     }
 })();
