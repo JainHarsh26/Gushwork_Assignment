@@ -1,7 +1,8 @@
 /**
  * Site interactions: main nav dropdown, mobile drawer, product gallery carousel,
  * Section 4 FAQ accordion, catalogue form (client-side placeholder),
- * Section 5 applications carousel (scroll + prev/next).
+ * Section 5 applications carousel (scroll + prev/next),
+ * Section 6 manufacturing process tabs (image arrows step through same steps).
  */
 (function () {
     "use strict";
@@ -198,5 +199,58 @@
                 appsVp.scrollBy({ left: appsScrollStep(), behavior: "smooth" });
             }
         });
+    }
+
+    /* Section 6: manufacturing tabs + prev/next (same hero image for every step) */
+    var mfgRoot = document.querySelector("[data-mfg-root]");
+    if (mfgRoot) {
+        var mfgTabs = mfgRoot.querySelectorAll("[data-mfg-tab]");
+        var mfgPanels = mfgRoot.querySelectorAll("[data-mfg-panel]");
+        var mfgPrev = mfgRoot.querySelector("[data-mfg-prev]");
+        var mfgNext = mfgRoot.querySelector("[data-mfg-next]");
+        var mfgCount = mfgTabs.length;
+        var mfgIndex = 0;
+
+        function mfgGoTo(i, scrollTab) {
+            if (!mfgCount) return;
+            mfgIndex = (i % mfgCount + mfgCount) % mfgCount;
+            mfgTabs.forEach(function (tab, j) {
+                var on = j === mfgIndex;
+                tab.classList.toggle("is-active", on);
+                tab.setAttribute("aria-selected", on ? "true" : "false");
+                tab.tabIndex = on ? 0 : -1;
+                if (on && scrollTab !== false) {
+                    tab.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" });
+                }
+            });
+            mfgPanels.forEach(function (panel, j) {
+                var on = j === mfgIndex;
+                if (on) {
+                    panel.removeAttribute("hidden");
+                } else {
+                    panel.setAttribute("hidden", "");
+                }
+                panel.classList.toggle("is-active", on);
+            });
+        }
+
+        mfgTabs.forEach(function (tab, j) {
+            tab.addEventListener("click", function () {
+                mfgGoTo(j, true);
+            });
+        });
+
+        if (mfgPrev) {
+            mfgPrev.addEventListener("click", function () {
+                mfgGoTo(mfgIndex - 1, true);
+            });
+        }
+        if (mfgNext) {
+            mfgNext.addEventListener("click", function () {
+                mfgGoTo(mfgIndex + 1, true);
+            });
+        }
+
+        mfgGoTo(0, false);
     }
 })();
