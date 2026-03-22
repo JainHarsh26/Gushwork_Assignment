@@ -276,6 +276,153 @@
             </div>
         </section>
 
+        <!-- Section 4: FAQ accordion + catalogue request CTA -->
+        <section class="faq-catalogue-section" id="faq" aria-labelledby="faq-heading">
+            <div class="faq-catalogue-inner">
+                <h2 class="faq-heading" id="faq-heading">
+                    <span class="faq-heading__accent">Frequently</span>
+                    <span class="faq-heading__rest"> Asked Questions</span>
+                </h2>
+
+                <div class="faq-accordion" data-faq-accordion>
+                    <div class="faq-item is-open" data-faq-item>
+                        <button
+                            type="button"
+                            class="faq-trigger"
+                            id="faq-trigger-1"
+                            aria-expanded="true"
+                            aria-controls="faq-panel-1"
+                            data-faq-trigger
+                        >
+                            <span class="faq-question">What is HDPE pipe and what is it used for?</span>
+                            <span class="faq-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-panel" id="faq-panel-1" role="region" aria-labelledby="faq-trigger-1" aria-hidden="false" data-faq-panel>
+                            <div class="faq-panel__inner">
+                                <p class="faq-answer">
+                                    HDPE (high-density polyethylene) piping is used for water supply, gas distribution,
+                                    irrigation, and industrial fluids. It resists corrosion, offers long service life, and
+                                    supports leak-proof fusion joints for reliable networks.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq-item>
+                        <button
+                            type="button"
+                            class="faq-trigger"
+                            id="faq-trigger-2"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-2"
+                            data-faq-trigger
+                        >
+                            <span class="faq-question">What are the benefits of HDPE compared to metal pipes?</span>
+                            <span class="faq-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-panel" id="faq-panel-2" role="region" aria-labelledby="faq-trigger-2" aria-hidden="true" data-faq-panel>
+                            <div class="faq-panel__inner">
+                                <p class="faq-answer">
+                                    HDPE is lightweight, flexible, and immune to rust and scale. It often reduces installation
+                                    time and lifetime maintenance costs while maintaining consistent flow performance.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq-item>
+                        <button
+                            type="button"
+                            class="faq-trigger"
+                            id="faq-trigger-3"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-3"
+                            data-faq-trigger
+                        >
+                            <span class="faq-question">How are HDPE pipes joined in the field?</span>
+                            <span class="faq-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-panel" id="faq-panel-3" role="region" aria-labelledby="faq-trigger-3" aria-hidden="true" data-faq-panel>
+                            <div class="faq-panel__inner">
+                                <p class="faq-answer">
+                                    Common methods include butt fusion, electrofusion, and mechanical fittings. Fusion joints
+                                    create a continuous, leak-resistant bond when procedures and equipment are used correctly.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq-item>
+                        <button
+                            type="button"
+                            class="faq-trigger"
+                            id="faq-trigger-4"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-4"
+                            data-faq-trigger
+                        >
+                            <span class="faq-question">What diameters and pressure ratings are typically available?</span>
+                            <span class="faq-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-panel" id="faq-panel-4" role="region" aria-labelledby="faq-trigger-4" aria-hidden="true" data-faq-panel>
+                            <div class="faq-panel__inner">
+                                <p class="faq-answer">
+                                    Product lines span a wide range of sizes and PN/SDR ratings to suit municipal,
+                                    agricultural, and industrial projects. Your supplier can confirm stock and standards
+                                    (e.g. ISO 4427, IS 5984) for your application.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item" data-faq-item>
+                        <button
+                            type="button"
+                            class="faq-trigger"
+                            id="faq-trigger-5"
+                            aria-expanded="false"
+                            aria-controls="faq-panel-5"
+                            data-faq-trigger
+                        >
+                            <span class="faq-question">Can HDPE systems be customized for a specific project?</span>
+                            <span class="faq-icon" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+                        </button>
+                        <div class="faq-panel" id="faq-panel-5" role="region" aria-labelledby="faq-trigger-5" aria-hidden="true" data-faq-panel>
+                            <div class="faq-panel__inner">
+                                <p class="faq-answer">
+                                    Yes. Lengths, coil options, fittings, and specifications can often be tailored. Share your
+                                    layout, pressure, temperature, and fluid details so our team can recommend the right
+                                    configuration.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="catalogue-cta">
+                    <div class="catalogue-cta__copy">
+                        <h3 class="catalogue-cta__title">Want us to email the entire catalogue?</h3>
+                        <p class="catalogue-cta__subtitle">
+                            Enter your email and an expert will share the catalogue with you.
+                        </p>
+                    </div>
+                    <form class="catalogue-cta__form" id="catalogue-form" action="#" method="post" novalidate>
+                        <label class="visually-hidden" for="catalogue-email">Email address</label>
+                        <input
+                            type="email"
+                            id="catalogue-email"
+                            name="email"
+                            class="catalogue-input"
+                            placeholder="Email Address"
+                            autocomplete="email"
+                            required
+                        >
+                        <button type="submit" class="btn btn-primary btn-catalogue">Request Catalogue</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
         <div class="container">
             <section class="trust-section" aria-labelledby="trust-heading">
                 <p class="trust-heading" id="trust-heading">Trusted by Hundreds of Companies Globally</p>

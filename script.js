@@ -1,6 +1,6 @@
 /**
- * Site interactions: main nav dropdown, mobile drawer, product gallery carousel.
- * Section 2 (technical specs) is static markup/CSS only — smooth scroll uses CSS on <html>.
+ * Site interactions: main nav dropdown, mobile drawer, product gallery carousel,
+ * Section 4 FAQ accordion, catalogue form (client-side placeholder).
  */
 (function () {
     "use strict";
@@ -114,4 +114,44 @@
             setNavOpen(false);
         }
     });
+
+    /* Section 4: FAQ accordion (single-expand: opening one item closes the others) */
+    var faqRoot = document.querySelector("[data-faq-accordion]");
+    if (faqRoot) {
+        var faqItems = faqRoot.querySelectorAll("[data-faq-item]");
+
+        function setFaqItemOpen(item, open) {
+            var trigger = item.querySelector("[data-faq-trigger]");
+            var panel = item.querySelector("[data-faq-panel]");
+            item.classList.toggle("is-open", open);
+            if (trigger) trigger.setAttribute("aria-expanded", open ? "true" : "false");
+            if (panel) panel.setAttribute("aria-hidden", open ? "false" : "true");
+        }
+
+        faqItems.forEach(function (item) {
+            var trigger = item.querySelector("[data-faq-trigger]");
+            if (!trigger) return;
+
+            trigger.addEventListener("click", function () {
+                var willOpen = !item.classList.contains("is-open");
+                faqItems.forEach(function (other) {
+                    setFaqItemOpen(other, other === item ? willOpen : false);
+                });
+            });
+        });
+    }
+
+    /* Catalogue CTA: hook up when you have a backend; for now prevent empty submits */
+    var catalogueForm = document.getElementById("catalogue-form");
+    if (catalogueForm) {
+        catalogueForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            if (!catalogueForm.checkValidity()) {
+                catalogueForm.reportValidity();
+                return;
+            }
+            /* Replace with fetch() to your API or email service */
+            catalogueForm.reset();
+        });
+    }
 })();
