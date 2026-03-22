@@ -1,3 +1,7 @@
+/**
+ * Site interactions: main nav dropdown, mobile drawer, product gallery carousel.
+ * Section 2 (technical specs) is static markup/CSS only — smooth scroll uses CSS on <html>.
+ */
 (function () {
     "use strict";
 

@@ -110,11 +110,96 @@
 
                     <div class="action-row">
                         <button type="button" class="btn btn-primary btn-lg">Get Custom Quote</button>
-                        <a href="#" class="btn btn-outline btn-lg">View Technical Specs <i class="fa-solid fa-chevron-right"></i></a>
+                        <a href="#technical-specifications" class="btn btn-outline btn-lg">View Technical Specs <i class="fa-solid fa-chevron-right"></i></a>
                     </div>
                 </div>
             </section>
+        </div>
 
+        <!--
+            Section 2: Technical specifications
+            Full-bleed dark band (outside .container) so the background spans the viewport width.
+        -->
+        <section class="tech-specs" id="technical-specifications" aria-labelledby="tech-specs-heading">
+            <div class="tech-specs-inner">
+                <header class="tech-specs-header">
+                    <h2 class="tech-specs-title" id="tech-specs-heading">Technical Specifications at a Glance</h2>
+                    <p class="tech-specs-subtitle">
+                        Comprehensive performance data demonstrating our commitment to quality and engineering excellence.
+                    </p>
+                </header>
+
+                <!--
+                    Table wrapper: horizontal scroll on narrow viewports when stacking is not used.
+                    tabindex="0" allows keyboard users to scroll overflow on focus.
+                -->
+                <div class="tech-specs-table-wrap" role="region" aria-label="Technical specifications data" tabindex="0">
+                    <table class="tech-specs-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Parameter</th>
+                                <th scope="col">Specification</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Pipe Diameter Range</th>
+                                <td>20mm to 1600mm (3/4&quot; to 63&quot;)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Pressure Ratings</th>
+                                <td>PN 2.5, PN 4, PN 6, PN 8, PN 10, PN 12.5, PN 16</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Standard Dimension Ratio</th>
+                                <td>SDR 33, SDR 26, SDR 21, SDR 17, SDR 13.6, SDR 11</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Operating Temperature</th>
+                                <td>-40&deg;C to +80&deg;C (-40&deg;F to +176&deg;F)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Service Life</th>
+                                <td>50+ Years (at 20 degrees C, PN 10)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Material Density</th>
+                                <td>0.95 - 0.96 g/cm<sup>3</sup></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Certification Standards</th>
+                                <td>IS 5984, ISO 4427, ASTM D3035</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Joint Type</th>
+                                <td>Butt Fusion, Electrofusion, Mechanical</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Coil Lengths</th>
+                                <td>Up to 500mm (for smaller diameters)</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Country of Origin</th>
+                                <td>
+                                    <!-- Unicode India flag (FA free set has no per-country flags) -->
+                                    <span class="tech-flag-in" role="img" aria-label="India">&#x1F1EE;&#x1F1F3;</span>
+                                    India
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="tech-specs-cta">
+                    <a href="#" class="btn-tech-download">
+                        <i class="fa-solid fa-download" aria-hidden="true"></i>
+                        Download Full Technical Datasheet
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
             <section class="trust-section" aria-labelledby="trust-heading">
                 <p class="trust-heading" id="trust-heading">Trusted by Hundreds of Companies Globally</p>
                 <div class="trust-logos">

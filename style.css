@@ -519,6 +519,193 @@ button {
     color: #444;
 }
 
+/* -------------------------------------------------------------------------- */
+/* Section 2: Technical specifications — dark theme, full-bleed band         */
+/* -------------------------------------------------------------------------- */
+.tech-specs {
+    /* Navy/black panel matching the mockup */
+    --tech-bg: #0a0f1a;
+    --tech-surface: #121a28;
+    --tech-border: rgba(255, 255, 255, 0.08);
+    --tech-header-row: #1c2638;
+    --tech-text: #ffffff;
+    --tech-muted: #a8b0c0;
+    --tech-row-line: rgba(255, 255, 255, 0.06);
+
+    background: var(--tech-bg);
+    color: var(--tech-text);
+    padding: clamp(3rem, 8vw, 5.5rem) 1.5rem;
+    margin-top: 2rem;
+}
+
+/* Inner column: keeps copy and table aligned with the rest of the site (1200px) */
+.tech-specs-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.tech-specs-header {
+    text-align: center;
+    max-width: 42rem;
+    margin: 0 auto 2.75rem;
+}
+
+.tech-specs-title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.65rem, 4vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--tech-text);
+}
+
+.tech-specs-subtitle {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--tech-muted);
+    font-weight: 400;
+}
+
+/* Scroll container: on medium widths the table stays 2-column with horizontal pan */
+.tech-specs-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 2.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--tech-border);
+    background: var(--tech-surface);
+    /* Hint for users that the region can scroll when clipped */
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+}
+
+.tech-specs-table {
+    width: 100%;
+    min-width: 520px; /* Triggers horizontal scroll before we switch to stacked layout */
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.tech-specs-table thead th {
+    background: var(--tech-header-row);
+    color: var(--tech-muted);
+    font-weight: 600;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid var(--tech-border);
+}
+
+.tech-specs-table thead th:last-child {
+    text-align: right;
+}
+
+.tech-specs-table tbody th {
+    text-align: left;
+    font-weight: 600;
+    color: var(--tech-text);
+    padding: 1.05rem 1.35rem;
+    border-bottom: 1px solid var(--tech-row-line);
+    vertical-align: top;
+    width: 38%;
+}
+
+.tech-specs-table tbody td {
+    text-align: right;
+    color: var(--tech-muted);
+    padding: 1.05rem 1.35rem;
+    border-bottom: 1px solid var(--tech-row-line);
+    vertical-align: top;
+}
+
+.tech-specs-table tbody tr:last-child th,
+.tech-specs-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tech-flag-in {
+    display: inline-block;
+    margin-right: 0.35rem;
+    font-style: normal;
+    line-height: 1;
+    vertical-align: middle;
+}
+
+.tech-specs-cta {
+    display: flex;
+    justify-content: center;
+}
+
+/* Ghost / outline CTA — white border on dark background */
+.btn-tech-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--tech-text);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-tech-download:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.65);
+}
+
+.btn-tech-download:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+}
+
+/* Narrow screens: stack each row as a card (no horizontal scroll) */
+@media (max-width: 640px) {
+    .tech-specs-table {
+        min-width: 0;
+    }
+
+    .tech-specs-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    .tech-specs-table tbody tr {
+        display: block;
+        padding: 1.15rem 1.25rem;
+        border-bottom: 1px solid var(--tech-row-line);
+    }
+
+    .tech-specs-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .tech-specs-table tbody th,
+    .tech-specs-table tbody td {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 0;
+        border: none;
+    }
+
+    .tech-specs-table tbody td {
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--tech-row-line);
+        font-size: 0.88rem;
+    }
+}
+
 /* Mobile */
 @media (max-width: 900px) {
     .product-layout {
