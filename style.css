@@ -706,6 +706,149 @@ button {
     }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Section 3: Features / benefits — light textured panel, responsive card grid */
+/* -------------------------------------------------------------------------- */
+.features-section {
+    position: relative;
+    overflow: hidden;
+    /* Base wash + very fine cross-hatch for a subtle “paper grain” look */
+    background-color: #f0f0ee;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(0, 0, 0, 0.018) 3px,
+            rgba(0, 0, 0, 0.018) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 3px,
+            rgba(0, 0, 0, 0.018) 3px,
+            rgba(0, 0, 0, 0.018) 4px
+        ),
+        linear-gradient(165deg, #f6f6f4 0%, #ececea 100%);
+    padding: clamp(3rem, 7vw, 5rem) 1.5rem;
+    margin-top: 0;
+}
+
+.features-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.features-header {
+    max-width: 40rem;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+    text-align: left;
+}
+
+.features-title {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 3.5vw, 2.35rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
+}
+
+.features-lead {
+    margin: 0;
+    font-size: clamp(0.9rem, 2vw, 1.05rem);
+    line-height: 1.65;
+    color: #666;
+    font-weight: 400;
+}
+
+/* 3 → 2 → 1 columns via media queries below */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2.5vw, 1.75rem);
+    margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+    padding: 0;
+    list-style: none;
+}
+
+.feature-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: box-shadow 0.2s, border-color 0.2s;
+}
+
+.feature-card:hover {
+    border-color: rgba(45, 62, 139, 0.2);
+    box-shadow: 0 10px 36px rgba(45, 62, 139, 0.07);
+}
+
+/* Icon: primary blue, slightly lighter weight feel via size (FA “regular” is limited in free tier) */
+.feature-card__icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--color-primary);
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.feature-card__title {
+    margin: 0 0 0.65rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #111;
+}
+
+.feature-card__text {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #555;
+}
+
+.features-cta {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Pill-shaped primary CTA for this section */
+.btn-features-quote {
+    border-radius: 999px;
+    padding: 0.9rem 2.25rem;
+    font-size: 1rem;
+}
+
+/* Tablet: two columns */
+@media (max-width: 991px) {
+    .features-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile: single column */
+@media (max-width: 599px) {
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .features-section {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+}
+
 /* Mobile */
 @media (max-width: 900px) {
     .product-layout {
@@ -758,16 +901,46 @@ button {
     }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
+    /* Product gallery: keep thumbnails legible — horizontal scroll instead of shrinking */
     .gallery-thumbs {
-        gap: 0.4rem;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        gap: 0.5rem;
+        padding-bottom: 0.35rem;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
     }
 
     .thumb {
-        max-width: calc((100% - 5 * 0.4rem) / 6);
+        flex: 0 0 auto;
+        width: 68px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-inner {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 
     .action-row .btn-lg {
         width: 100%;
+    }
+
+    .trust-logos {
+        gap: 1.75rem 2rem;
+    }
+
+    .tech-specs {
+        padding-left: 1rem;
+        padding-right: 1rem;
     }
 }
