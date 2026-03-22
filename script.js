@@ -4,7 +4,7 @@
  * Section 5 applications carousel (scroll + prev/next),
  * Section 6 manufacturing process tabs (image arrows step through same steps),
  * Section 7 testimonials carousel (scroll + prev/next). Sections 8–9 are markup/CSS only.
- * Section 10 contact form (client-side validation / placeholder submit).
+ * Section 10 contact form (client-side validation / placeholder submit). Section 11 is static footer.
  */
 (function () {
     "use strict";
