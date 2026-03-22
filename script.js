@@ -2,7 +2,8 @@
  * Site interactions: main nav dropdown, mobile drawer, product gallery carousel,
  * Section 4 FAQ accordion, catalogue form (client-side placeholder),
  * Section 5 applications carousel (scroll + prev/next),
- * Section 6 manufacturing process tabs (image arrows step through same steps).
+ * Section 6 manufacturing process tabs (image arrows step through same steps),
+ * Section 7 testimonials carousel (scroll + prev/next).
  */
 (function () {
     "use strict";
@@ -252,5 +253,49 @@
         }
 
         mfgGoTo(0, false);
+    }
+
+    /* Section 7: testimonials row — same scroll pattern as applications */
+    var tVp = document.querySelector("[data-testimonials-viewport]");
+    var tPrev = document.querySelector("[data-testimonials-prev]");
+    var tNext = document.querySelector("[data-testimonials-next]");
+    if (tVp && tPrev && tNext) {
+        function tScrollStep() {
+            var card = tVp.querySelector(".testimonial-card");
+            if (!card) return 0;
+            var g = window.getComputedStyle(tVp).gap;
+            var gap = parseFloat(g, 10) || 20;
+            return card.getBoundingClientRect().width + gap;
+        }
+
+        function tUpdateNav() {
+            var maxScroll = tVp.scrollWidth - tVp.clientWidth;
+            var sl = tVp.scrollLeft;
+            var eps = 3;
+            tPrev.disabled = sl <= eps;
+            tNext.disabled = sl >= maxScroll - eps;
+        }
+
+        tPrev.addEventListener("click", function () {
+            tVp.scrollBy({ left: -tScrollStep(), behavior: "smooth" });
+        });
+        tNext.addEventListener("click", function () {
+            tVp.scrollBy({ left: tScrollStep(), behavior: "smooth" });
+        });
+        tVp.addEventListener("scroll", function () {
+            window.requestAnimationFrame(tUpdateNav);
+        });
+        window.addEventListener("resize", tUpdateNav);
+        tUpdateNav();
+
+        tVp.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                tVp.scrollBy({ left: -tScrollStep(), behavior: "smooth" });
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                tVp.scrollBy({ left: tScrollStep(), behavior: "smooth" });
+            }
+        });
     }
 })();
