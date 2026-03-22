@@ -1,6 +1,7 @@
 /**
  * Site interactions: main nav dropdown, mobile drawer, product gallery carousel,
- * Section 4 FAQ accordion, catalogue form (client-side placeholder).
+ * Section 4 FAQ accordion, catalogue form (client-side placeholder),
+ * Section 5 applications carousel (scroll + prev/next).
  */
 (function () {
     "use strict";
@@ -152,6 +153,50 @@
             }
             /* Replace with fetch() to your API or email service */
             catalogueForm.reset();
+        });
+    }
+
+    /* Section 5: applications row — scroll-snap viewport + arrow buttons */
+    var appsVp = document.querySelector("[data-apps-viewport]");
+    var appsPrev = document.querySelector("[data-apps-prev]");
+    var appsNext = document.querySelector("[data-apps-next]");
+    if (appsVp && appsPrev && appsNext) {
+        function appsScrollStep() {
+            var card = appsVp.querySelector(".application-card");
+            if (!card) return 0;
+            var g = window.getComputedStyle(appsVp).gap;
+            var gap = parseFloat(g, 10) || 20;
+            return card.getBoundingClientRect().width + gap;
+        }
+
+        function appsUpdateNavState() {
+            var maxScroll = appsVp.scrollWidth - appsVp.clientWidth;
+            var sl = appsVp.scrollLeft;
+            var eps = 3;
+            appsPrev.disabled = sl <= eps;
+            appsNext.disabled = sl >= maxScroll - eps;
+        }
+
+        appsPrev.addEventListener("click", function () {
+            appsVp.scrollBy({ left: -appsScrollStep(), behavior: "smooth" });
+        });
+        appsNext.addEventListener("click", function () {
+            appsVp.scrollBy({ left: appsScrollStep(), behavior: "smooth" });
+        });
+        appsVp.addEventListener("scroll", function () {
+            window.requestAnimationFrame(appsUpdateNavState);
+        });
+        window.addEventListener("resize", appsUpdateNavState);
+        appsUpdateNavState();
+
+        appsVp.addEventListener("keydown", function (e) {
+            if (e.key === "ArrowLeft") {
+                e.preventDefault();
+                appsVp.scrollBy({ left: -appsScrollStep(), behavior: "smooth" });
+            } else if (e.key === "ArrowRight") {
+                e.preventDefault();
+                appsVp.scrollBy({ left: appsScrollStep(), behavior: "smooth" });
+            }
         });
     }
 })();

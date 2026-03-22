@@ -1096,6 +1096,255 @@ button {
     }
 }
 
+/* -------------------------------------------------------------------------- */
+/* Section 5: Applications carousel */
+/* -------------------------------------------------------------------------- */
+.applications-section {
+    position: relative;
+    overflow: hidden;
+    background-color: #f1f1ef;
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 3px,
+            rgba(0, 0, 0, 0.012) 3px,
+            rgba(0, 0, 0, 0.012) 4px
+        ),
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 3px,
+            rgba(0, 0, 0, 0.012) 3px,
+            rgba(0, 0, 0, 0.012) 4px
+        ),
+        linear-gradient(180deg, #f8f8f6 0%, #ececea 100%);
+    padding: clamp(3rem, 7vw, 5.25rem) 1.5rem;
+}
+
+.applications-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.applications-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 2rem;
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.applications-intro {
+    flex: 1 1 280px;
+    max-width: 38rem;
+}
+
+.applications-title {
+    margin: 0 0 0.85rem;
+    font-size: clamp(1.45rem, 3.2vw, 2.1rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: #111;
+}
+
+.applications-lead {
+    margin: 0;
+    font-size: clamp(0.9rem, 2vw, 1.02rem);
+    line-height: 1.65;
+    color: #666;
+}
+
+.applications-nav {
+    display: flex;
+    gap: 0.65rem;
+    flex-shrink: 0;
+}
+
+.applications-nav-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #d5d5d5;
+    background: #fff;
+    color: #222;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.applications-nav-btn:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    box-shadow: 0 4px 14px rgba(45, 62, 139, 0.1);
+}
+
+.applications-nav-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+}
+
+.applications-nav-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Horizontal strip: scroll-snap + buttons scroll by one “page” of card width */
+.applications-viewport {
+    --apps-gap: 1.25rem;
+    display: flex;
+    gap: var(--apps-gap);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.35rem;
+    margin: 0 calc(-1 * min(1.5rem, 4vw));
+    padding-left: min(1.5rem, 4vw);
+    padding-right: min(1.5rem, 4vw);
+    scrollbar-width: thin;
+}
+
+.applications-viewport:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.application-card {
+    position: relative;
+    flex: 0 0 calc((100% - 3 * var(--apps-gap)) / 4);
+    min-height: 320px;
+    aspect-ratio: 3 / 4;
+    max-height: 420px;
+    border-radius: 26px;
+    overflow: hidden;
+    scroll-snap-align: start;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.application-card:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+}
+
+.application-card__bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.45s ease;
+}
+
+.application-card:hover .application-card__bg {
+    transform: scale(1.05);
+}
+
+.application-card__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.35) 42%,
+        rgba(0, 0, 0, 0.1) 100%
+    );
+    pointer-events: none;
+}
+
+.application-card__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    padding: 1.35rem 1.35rem 1.5rem;
+}
+
+.application-card__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: #fff;
+}
+
+.application-card__text {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, 0.92);
+    font-weight: 400;
+}
+
+@media (max-width: 991px) {
+    .application-card {
+        flex: 0 0 calc((100% - var(--apps-gap)) / 2);
+        max-height: none;
+        min-height: 300px;
+    }
+
+    .applications-top {
+        align-items: center;
+    }
+}
+
+@media (max-width: 639px) {
+    .applications-section {
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+
+    .applications-top {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .applications-intro {
+        max-width: none;
+    }
+
+    .applications-nav {
+        justify-content: center;
+    }
+
+    .applications-viewport {
+        margin-left: -1.15rem;
+        margin-right: -1.15rem;
+        padding-left: 1.15rem;
+        padding-right: 1.15rem;
+    }
+
+    .application-card {
+        flex: 0 0 min(100%, 320px);
+        aspect-ratio: 4 / 5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .application-card,
+    .application-card__bg,
+    .applications-viewport {
+        transition: none;
+        scroll-behavior: auto;
+    }
+
+    .application-card:hover {
+        transform: none;
+    }
+
+    .application-card:hover .application-card__bg {
+        transform: none;
+    }
+}
+
 /* Mobile */
 @media (max-width: 900px) {
     .product-layout {
